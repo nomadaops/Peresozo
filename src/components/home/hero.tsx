@@ -51,11 +51,11 @@ export function Hero() {
 
       {/* Moño navideño: decorativo, estático y solo en el homepage */}
       <Image
-        src="/img/mono-navidad.webp"
+        src="/img/mono-navidad-v2.webp"
         alt=""
         aria-hidden="true"
-        width={640}
-        height={637}
+        width={800}
+        height={681}
         loading="eager"
         className="pointer-events-none absolute right-[clamp(8px,1.2vw,24px)] top-[calc(78px_+_clamp(4px,.6vw,12px))] h-auto w-[clamp(110px,21vw,400px)] select-none [filter:drop-shadow(0_8px_14px_rgba(0,0,0,.3))]"
       />
