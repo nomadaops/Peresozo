@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
@@ -47,6 +48,17 @@ export function Hero() {
         className="absolute inset-0 h-full w-full object-cover [object-position:50%_42%] [filter:saturate(1.08)] [transform:translateZ(0)]"
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(20,29,16,.9)_0%,rgba(20,29,16,.62)_26%,rgba(20,29,16,.14)_52%,rgba(20,29,16,0)_66%)]" />
+
+      {/* Moño navideño: decorativo, estático y solo en el homepage */}
+      <Image
+        src="/img/mono-navidad.webp"
+        alt=""
+        aria-hidden="true"
+        width={640}
+        height={637}
+        loading="eager"
+        className="pointer-events-none absolute right-[clamp(8px,1.2vw,24px)] top-[calc(78px_+_clamp(4px,.6vw,12px))] h-auto w-[clamp(110px,21vw,400px)] select-none [filter:drop-shadow(0_8px_14px_rgba(0,0,0,.3))]"
+      />
 
       <div className="pointer-events-none absolute bottom-[clamp(90px,14vw,118px)] left-[clamp(18px,3vw,48px)] right-[clamp(18px,3vw,48px)] max-w-[1040px]">
         <h1 className="font-display text-[clamp(58px,11.5vw,176px)] leading-[.8] text-cream">
