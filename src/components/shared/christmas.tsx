@@ -1,51 +1,63 @@
 import type { CSSProperties, ReactNode } from "react";
 
-/* Decoración navideña: luces animadas, moño y gorro. Todo en SVG/CSS propio. */
+/* Decoración navideña: lucecitas animadas, moño y gorro. Todo en SVG/CSS propio. */
 
-const BULB_COLORS = ["#ff3b3b", "#ffd24a", "#3ddc6b", "#3fb6ff", "#ff8a1f"];
+// Colores navideños: rojo, verde, dorado y blanco cálido.
+const FAIRY_COLORS = ["#ff4a4a", "#46e07a", "#ffcf5a", "#fff3d6", "#ff7a7a", "#ffe08a"];
+
+// Generador pseudoaleatorio con semilla: mismas posiciones en servidor y navegador.
+function seeded(seed: number) {
+  let t = seed;
+  return () => {
+    t = (t + 0x6d2b79f5) | 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 /**
- * Envuelve una línea de texto y le cuelga una tira de luces encendidas encima.
- * Los tamaños van en `em`, así que escala con el tamaño de la letra.
+ * Envuelve una línea de texto y le pone lucecitas sueltas (fairy lights)
+ * que se encienden y apagan lento, cada una a su propio ritmo.
+ * Los tamaños van en `em`, así que escalan con la letra.
  */
-export function LightString({ children, bulbs = 10 }: { children: ReactNode; bulbs?: number }) {
-  const items = Array.from({ length: bulbs }, (_, i) => i);
-  // Puntos donde cuelga el cable entre foco y foco (forma de guirnalda).
-  const step = 100 / bulbs;
-  let wire = "M0,1";
-  for (let i = 0; i < bulbs; i++) {
-    const x0 = i * step;
-    const x1 = x0 + step;
-    wire += ` Q${x0 + step / 2},9 ${x1},1`;
-  }
+export function FairyLights({ children, count = 14, seed = 1 }: { children: ReactNode; count?: number; seed?: number }) {
+  const rand = seeded(seed);
+  const lights = Array.from({ length: count }, (_, i) => {
+    const r = rand;
+    return {
+      // Repartidas a lo ancho (una por franja, con variación) y a distintas alturas.
+      left: ((i + 0.15 + r() * 0.7) / count) * 100,
+      top: 6 + r() * 78,
+      size: 0.04 + r() * 0.035,
+      color: FAIRY_COLORS[Math.floor(r() * FAIRY_COLORS.length)],
+      duration: 3.2 + r() * 3.6,
+      delay: -r() * 7,
+    };
+  });
 
   return (
     <span className="relative inline-block">
-      <span aria-hidden="true" className="pointer-events-none absolute inset-x-[-.04em] top-[-.13em] h-[.16em]">
-        <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
-          <path d={wire} fill="none" stroke="#1d2a17" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
-        </svg>
-        {items.map((i) => {
-          const color = BULB_COLORS[i % BULB_COLORS.length];
-          return (
-            <span
-              key={i}
-              className="xmas-bulb absolute top-[.07em] block h-[.15em] w-[.085em] -translate-x-1/2 rounded-[45%_45%_50%_50%/35%_35%_65%_65%]"
-              style={
-                {
-                  left: `${(i + 0.5) * step}%`,
-                  "--bulb": color,
-                  animationDelay: `${(i * 0.37) % 1.8}s`,
-                  animationDuration: `${1.4 + ((i * 7) % 5) * 0.18}s`,
-                } as CSSProperties
-              }
-            >
-              <span className="absolute -top-[.03em] left-1/2 block h-[.04em] w-[.055em] -translate-x-1/2 rounded-[1px] bg-[#2b3524]" />
-            </span>
-          );
-        })}
-      </span>
       {children}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {lights.map((l, i) => (
+          <span
+            key={i}
+            className="xmas-fairy absolute block -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={
+              {
+                left: `${l.left.toFixed(2)}%`,
+                top: `${l.top.toFixed(2)}%`,
+                width: `${l.size.toFixed(3)}em`,
+                height: `${l.size.toFixed(3)}em`,
+                "--light": l.color,
+                animationDuration: `${l.duration.toFixed(2)}s`,
+                animationDelay: `${l.delay.toFixed(2)}s`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </span>
     </span>
   );
 }
