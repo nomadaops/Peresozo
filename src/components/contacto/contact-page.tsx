@@ -372,7 +372,7 @@ export function ContactPage() {
                       <option value="">Escogé el producto</option>
                       {PRODUCTS.map((p) => (
                         <option key={p.id} value={p.label}>
-                          {p.label + " · " + money(p.price)}
+                          {p.label + " · " + money(p.price) + (p.oldPrice ? " (antes " + money(p.oldPrice) + ")" : "")}
                         </option>
                       ))}
                     </select>
@@ -414,8 +414,11 @@ export function ContactPage() {
                             />
                             <span className="grid min-w-0 gap-1">
                               <span className="text-[10.5px] leading-[1.3] font-bold tracking-[.06em] uppercase">{p.label}</span>
-                              <span className="font-display text-[19px] leading-none" style={{ color: edicion === p.id ? "#D1AF71" : "#F06A1D" }}>
-                                {money(p.price)}
+                              <span className="flex items-baseline gap-2">
+                                <span className="font-display text-[19px] leading-none" style={{ color: edicion === p.id ? "#D1AF71" : "#F06A1D" }}>
+                                  {money(p.price)}
+                                </span>
+                                {p.oldPrice && <span className="text-[11px] font-medium line-through opacity-55">{money(p.oldPrice)}</span>}
                               </span>
                             </span>
                           </button>
