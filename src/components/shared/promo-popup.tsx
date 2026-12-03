@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ChristmasBow } from "@/components/shared/christmas";
 import { money } from "@/lib/catalog";
 import { PROMO, promoActive } from "@/lib/promo";
 
@@ -57,8 +58,9 @@ export function PromoPopup() {
         aria-modal="true"
         aria-labelledby="promo-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[460px] border border-orange/60 bg-forest px-[clamp(22px,5vw,40px)] pt-[clamp(34px,6vw,46px)] pb-[clamp(26px,5vw,36px)] text-center text-cream shadow-[0_30px_80px_rgba(0,0,0,.5)]"
+        className="relative w-full max-w-[460px] border border-orange/60 bg-forest px-[clamp(22px,5vw,40px)] pt-[54px] sm:pt-[46px] pb-[clamp(26px,5vw,36px)] text-center text-cream shadow-[0_30px_80px_rgba(0,0,0,.5)]"
       >
+        <ChristmasBow className="pointer-events-none absolute -top-[clamp(44px,8vw,58px)] -left-[clamp(12px,4vw,60px)] w-[clamp(100px,24vw,140px)] rotate-[-24deg] drop-shadow-[0_8px_14px_rgba(0,0,0,.45)]" />
         <button
           type="button"
           onClick={close}

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { LightString } from "@/components/shared/christmas";
 import { useEffect, useRef } from "react";
 
 export function Hero() {
@@ -49,22 +49,13 @@ export function Hero() {
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(20,29,16,.9)_0%,rgba(20,29,16,.62)_26%,rgba(20,29,16,.14)_52%,rgba(20,29,16,0)_66%)]" />
 
-      {/* Moño navideño: decorativo, estático y solo en el homepage */}
-      <Image
-        src="/img/mono-navidad-v2.webp"
-        alt=""
-        aria-hidden="true"
-        width={800}
-        height={681}
-        loading="eager"
-        className="pointer-events-none absolute right-[clamp(8px,1.2vw,24px)] top-[calc(78px_+_clamp(4px,.6vw,12px))] h-auto w-[clamp(110px,21vw,400px)] select-none [filter:drop-shadow(0_8px_14px_rgba(0,0,0,.3))]"
-      />
-
       <div className="pointer-events-none absolute bottom-[clamp(90px,14vw,118px)] left-[clamp(18px,3vw,48px)] right-[clamp(18px,3vw,48px)] max-w-[1040px]">
         <h1 className="font-display text-[clamp(58px,11.5vw,176px)] leading-[.8] text-cream">
-          Ni lentos
+          <LightString bulbs={9}>Ni lentos</LightString>
           <br />
-          ni perezosos<span className="text-orange">.</span>
+          <LightString bulbs={13}>
+            ni perezosos<span className="text-orange">.</span>
+          </LightString>
         </h1>
         <p className="mt-[22px] max-w-[420px] text-[clamp(12.5px,1vw,14px)] leading-[1.7] text-cream/70">
           Desde Costa Rica. De riders, para riders.
