@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FairyLights } from "@/components/shared/christmas";
 import { useEffect, useRef } from "react";
 
 export function Hero() {
@@ -50,9 +51,11 @@ export function Hero() {
 
       <div className="pointer-events-none absolute bottom-[clamp(90px,14vw,118px)] left-[clamp(18px,3vw,48px)] right-[clamp(18px,3vw,48px)] max-w-[1040px]">
         <h1 className="font-display text-[clamp(58px,11.5vw,176px)] leading-[.8] text-cream">
-          Ni lentos
+          <FairyLights count={15} seed={7}>Ni lentos</FairyLights>
           <br />
-          ni perezosos<span className="text-orange">.</span>
+          <FairyLights count={22} seed={21}>
+            ni perezosos<span className="text-orange">.</span>
+          </FairyLights>
         </h1>
         <p className="mt-[22px] max-w-[420px] text-[clamp(12.5px,1vw,14px)] leading-[1.7] text-cream/70">
           Desde Costa Rica. De riders, para riders.

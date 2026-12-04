@@ -1,3 +1,5 @@
+import { withPromo } from "./promo";
+
 export type MarketProduct = {
   id: string;
   name: string;
@@ -20,7 +22,7 @@ export const CAT_ORDER = ["Long Sleeve", "Short Sleeve", "Camisetas", "Accesorio
 const JERSEY_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "Niño (3–11)"];
 export const KID_SIZE = "Niño (3–11)";
 
-export const MARKET_CATALOG: MarketProduct[] = [
+const BASE_CATALOG: MarketProduct[] = [
   {
     id: "sleeveless",
     name: "Sleeveless",
@@ -214,6 +216,9 @@ export const MARKET_CATALOG: MarketProduct[] = [
     ],
   },
 ];
+
+// Precios con la promoción vigente aplicada (el precio original queda en oldPrice).
+export const MARKET_CATALOG: MarketProduct[] = BASE_CATALOG.map(withPromo);
 
 export function marketCategories(): string[] {
   return CAT_ORDER.filter((c) => MARKET_CATALOG.some((p) => p.category === c));

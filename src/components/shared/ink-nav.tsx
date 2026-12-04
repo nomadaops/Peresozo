@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { loadCart } from "@/lib/storage";
+import { SantaHat } from "@/components/shared/christmas";
 
 export const NAV_LINKS: { href: string; label: string }[] = [
   { href: "/", label: "Home" },
@@ -90,8 +91,11 @@ export function InkNav({
       />
       <div className="relative flex items-center gap-5 px-[clamp(26px,4vw,58px)] py-[22px] sm:gap-[clamp(20px,3vw,46px)]">
         <Link href="/" className="block flex-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/wordmark-cream.png" alt="PEREZOSO — inicio" className="h-[18px] w-auto" />
+          <span className="relative block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/wordmark-cream.png" alt="PEREZOSO — inicio" className="h-[18px] w-auto" />
+            <SantaHat className="pointer-events-none absolute -top-[15px] -left-[6px] w-[22px] -rotate-[16deg]" />
+          </span>
         </Link>
 
         <nav

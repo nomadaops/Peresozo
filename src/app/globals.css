@@ -251,3 +251,36 @@
     color: #141d10;
   }
 }
+
+/* Navidad: lucecitas sueltas del hero (se encienden y apagan lento) */
+.xmas-fairy {
+  background: radial-gradient(circle, #fff 0 22%, var(--light) 55%);
+  box-shadow:
+    0 0 0.04em 0.012em var(--light),
+    0 0 0.14em 0.04em color-mix(in srgb, var(--light) 65%, transparent),
+    0 0 0.3em 0.08em color-mix(in srgb, var(--light) 30%, transparent);
+  animation-name: xmasFairy;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+}
+
+@keyframes xmasFairy {
+  0%,
+  12% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-fairy {
+    animation: none;
+    opacity: 0.9;
+  }
+}

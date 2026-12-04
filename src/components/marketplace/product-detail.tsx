@@ -159,7 +159,10 @@ export function MarketProductDetail() {
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-3">
                 <h3 className="font-display text-[24px] leading-none">{r.name}</h3>
-                <span className="text-[13px] font-bold">{money(r.price)}</span>
+                <span className="flex items-baseline gap-2 whitespace-nowrap">
+                  {r.oldPrice && <span className="text-[11px] font-medium text-ink/50 line-through">{money(r.oldPrice)}</span>}
+                  <span className="text-[13px] font-bold" style={{ color: r.oldPrice ? "#F06A1D" : undefined }}>{money(r.price)}</span>
+                </span>
               </div>
             </button>
           ))}

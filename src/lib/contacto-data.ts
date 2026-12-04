@@ -1,3 +1,5 @@
+import { withPromo } from "./promo";
+
 export const WA_NUMBER = "50683127667";
 export const EMAIL = "theperezosocompanycr@gmail.com";
 export const IG = "perezoso.506";
@@ -29,7 +31,9 @@ export const DELIVERIES = [
   },
 ] as const;
 
-export const PRODUCTS: { id: string; label: string; price: number; img: string; oneSize?: boolean }[] = [
+type ContactProduct = { id: string; label: string; price: number; oldPrice?: number; img: string; oneSize?: boolean };
+
+const BASE_PRODUCTS: ContactProduct[] = [
   { id: "nbd-rainbow-ls", label: "NBD Rainbow Long Sleeve", price: 25000, img: "p-nbd-rainbow-1" },
   { id: "nbd-blackgold-ls", label: "NBD Black/Gold Long Sleeve", price: 25000, img: "p-nbd-blackgold-1" },
   { id: "nbd-burgundy-ls", label: "NBD Burgundy Long Sleeve", price: 25000, img: "p-nbd-burgundy-3" },
@@ -43,6 +47,9 @@ export const PRODUCTS: { id: string; label: string; price: number; img: string; 
   { id: "signature-black", label: "Signature Tee Black", price: 22500, img: "p-signature-black-1" },
   { id: "nbd-snapback", label: "NBD Snapback", price: 23500, img: "p-nbd-snapback-1", oneSize: true },
 ];
+
+// Precios con la promoción vigente aplicada.
+export const PRODUCTS: ContactProduct[] = BASE_PRODUCTS.map(withPromo);
 
 export const SIZES = ["S", "M", "L", "XL", "XXL", "Otra"] as const;
 
