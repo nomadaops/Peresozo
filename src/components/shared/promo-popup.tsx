@@ -2,37 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChristmasBow } from "@/components/shared/christmas";
 import { money } from "@/lib/catalog";
 import { PROMO, promoActive } from "@/lib/promo";
 
-/** Pop-up de la promoción de inauguración: aparece solo la primera visita. */
+/**
+ * Pop-up de la promoción de inauguración: aparece cada vez que se abre o se
+ * recarga la página. Al navegar entre secciones dentro del sitio no se repite.
+ */
 export function PromoPopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const shown = useRef(false);
 
   useEffect(() => {
-    if (!promoActive() || pathname?.startsWith("/admin")) return;
-    let seen = false;
-    try {
-      seen = localStorage.getItem(PROMO.STORAGE_KEY) === "1";
-    } catch {
-      /* ignore */
-    }
-    if (seen) return;
-    const t = setTimeout(() => setOpen(true), 700);
+    if (shown.current || !promoActive() || pathname?.startsWith("/admin")) return;
+    const t = setTimeout(() => {
+      shown.current = true;
+      setOpen(true);
+    }, 700);
     return () => clearTimeout(t);
   }, [pathname]);
 
-  const close = () => {
-    setOpen(false);
-    try {
-      localStorage.setItem(PROMO.STORAGE_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;

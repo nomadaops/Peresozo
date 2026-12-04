@@ -9,7 +9,6 @@ export const PROMO = {
   ENDS_AT: Date.parse("2026-12-31T23:59:59-06:00"),
   TITLE: "Inauguración de nuestra página web",
   RANGE: "Del 10 al 31 de diciembre o hasta agotar existencias",
-  STORAGE_KEY: "pz_promo_inauguracion_visto",
 };
 
 export function promoActive(now: number = Date.now()): boolean {
