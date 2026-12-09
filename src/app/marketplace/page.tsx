@@ -14,7 +14,7 @@ import { MarketToast } from "@/components/marketplace/toast";
 import { InkMobileMenu } from "@/components/shared/ink-mobile-menu";
 
 function MarketplaceView() {
-  const { view, menu, closeMenu, waPlain } = useMarket();
+  const { view, menu, closeMenu, waPlain, goToMarketHome } = useMarket();
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-cream text-ink">
@@ -33,7 +33,7 @@ function MarketplaceView() {
 
       <MarketFooter />
 
-      <InkMobileMenu open={menu} onClose={closeMenu} active="Marketplace" waPlain={waPlain} />
+      <InkMobileMenu open={menu} onClose={closeMenu} active="Marketplace" waPlain={waPlain} onActiveClick={goToMarketHome} />
       <MarketCartDrawer />
       <MarketOrderFormModal />
       <MarketToast />

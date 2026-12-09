@@ -13,6 +13,8 @@ export type MarketProduct = {
   tag: string;
   desc: string;
   specs: [string, string][];
+  /** Agotado: se puede ver el detalle pero no se puede agregar al carrito. */
+  soldOut?: boolean;
 };
 
 export const WA_NUMBER = "50683127667";
@@ -98,7 +100,8 @@ const BASE_CATALOG: MarketProduct[] = [
     imgs: ["/img/p-signature-black-1.jpg", "/img/p-signature-black-2.jpg", "/img/p-signature-black-3.jpg"],
     alt: "Rider con la Signature Tee Black de Perezoso",
     sizes: ["S", "M", "L", "XL"],
-    tag: "Nuevo",
+    tag: "",
+    soldOut: true,
     desc: "Camiseta negra de corte holgado con box logo rojo al frente.",
     specs: [
       ["Color", "Negro"],

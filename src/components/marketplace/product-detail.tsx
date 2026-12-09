@@ -3,11 +3,13 @@
 import { money } from "@/lib/catalog";
 import { MARKET_CATALOG } from "@/lib/marketplace-data";
 import { useMarket } from "./marketplace-provider";
+import { SoldOutStamp } from "./sold-out";
 
 export function MarketProductDetail() {
   const { detailProduct, gi, setGi, size, setSize, qty, setQty, backToGrid, waPlain, add, openDetail } = useMarket();
   if (!detailProduct) return null;
   const p = detailProduct;
+  const soldOut = !!p.soldOut;
   const activeSize = size || p.sizes[0];
 
   const related = MARKET_CATALOG.filter((x) => x.id !== p.id && x.category === p.category)
@@ -30,7 +32,13 @@ export function MarketProductDetail() {
         <div>
           <div className="relative aspect-[4/5] overflow-hidden bg-[#EFE3C4]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.imgs[gi] || p.imgs[0]} alt={p.alt} className="h-full w-full object-cover" />
+            <img
+              src={p.imgs[gi] || p.imgs[0]}
+              alt={p.alt}
+              className="h-full w-full object-cover"
+              style={{ filter: soldOut ? "grayscale(.85)" : undefined }}
+            />
+            {soldOut && <SoldOutStamp large />}
           </div>
           {p.imgs.length > 1 && (
             <div className="mt-2 flex flex-wrap gap-2">
@@ -56,19 +64,21 @@ export function MarketProductDetail() {
           <h1 className="mt-2.5 font-display text-[clamp(46px,5.6vw,82px)] leading-[.88]">{p.name}</h1>
           <div className="mt-3 flex items-center gap-4">
             <div className="flex items-baseline gap-3">
-              <span className="text-[24px] font-bold" style={{ color: p.oldPrice ? "#F06A1D" : "#202916" }}>
+              <span className="text-[24px] font-bold" style={{ color: soldOut ? "#20291699" : p.oldPrice ? "#F06A1D" : "#202916" }}>
                 {money(p.price)}
               </span>
               {p.oldPrice && (
                 <>
                   <span className="text-[16px] font-medium text-ink/50 line-through">{money(p.oldPrice)}</span>
-                  <span className="bg-orange px-2 py-1 text-[9.5px] font-extrabold tracking-[.16em] text-forest uppercase">Oferta</span>
+                  {!soldOut && (
+                    <span className="bg-orange px-2 py-1 text-[9.5px] font-extrabold tracking-[.16em] text-forest uppercase">Oferta</span>
+                  )}
                 </>
               )}
             </div>
             <span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[.18em] text-ink/60 uppercase">
-              <span className="size-[7px] rounded-full bg-whatsapp" />
-              Disponible
+              <span className={"size-[7px] rounded-full " + (soldOut ? "bg-[#C0392B]" : "bg-whatsapp")} />
+              {soldOut ? "Agotado" : "Disponible"}
             </span>
           </div>
           <p className="mt-5 text-[15px] leading-[1.75] text-ink/80 text-pretty">{p.desc}</p>
@@ -77,7 +87,7 @@ export function MarketProductDetail() {
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[10px] font-bold tracking-[.2em] uppercase">Talla</span>
               <span className="text-[10px] font-medium tracking-[.16em] text-ink/60 uppercase">
-                {p.sizes.length > 1 ? "Consultanos por disponibilidad" : "Talla única"}
+                {soldOut ? "Sin existencias" : p.sizes.length > 1 ? "Consultanos por disponibilidad" : "Talla única"}
               </span>
             </div>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -86,9 +96,10 @@ export function MarketProductDetail() {
                   key={s}
                   type="button"
                   onClick={() => setSize(s)}
-                  aria-pressed={activeSize === s}
+                  disabled={soldOut}
+                  aria-pressed={!soldOut && activeSize === s}
                   className="min-w-[52px] border px-3.5 py-3.5 text-[12px] font-bold tracking-[.08em] transition-colors"
-                  style={{
+                  style={soldOut ? { borderColor: "#20291626", color: "#20291666", textDecoration: "line-through", cursor: "not-allowed" } : {
                     borderColor: activeSize === s ? "#202916" : "#20291633",
                     background: activeSize === s ? "#202916" : "transparent",
                     color: activeSize === s ? "#FCF2D9" : "#202916",
@@ -100,6 +111,21 @@ export function MarketProductDetail() {
             </div>
           </div>
 
+          {soldOut ? (
+            <div className="mt-6">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="min-h-[52px] w-full cursor-not-allowed bg-ink/15 text-[11.5px] font-extrabold tracking-[.2em] text-ink/55 uppercase"
+              >
+                Sold out
+              </button>
+              <p className="mt-2.5 text-[12px] font-medium text-ink/60">
+                Este producto está agotado y no se puede comprar por ahora. ¡Atento a nuestras redes para el próximo drop!
+              </p>
+            </div>
+          ) : (
           <div className="mt-6 flex flex-wrap items-stretch gap-3">
             <div className="flex items-center border border-ink/20">
               <button
@@ -123,7 +149,9 @@ export function MarketProductDetail() {
               Agregar al carrito
             </button>
           </div>
+          )}
 
+          {!soldOut && (
           <a
             href={waPlain}
             target="_blank"
@@ -132,6 +160,7 @@ export function MarketProductDetail() {
           >
             Consultar por WhatsApp
           </a>
+          )}
 
           <div className="mt-[30px] border-t border-ink/15">
             {p.specs.map(([k, v]) => (

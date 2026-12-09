@@ -4,11 +4,12 @@ import { EventosPill, HamburgerButton, InkNav } from "@/components/shared/ink-na
 import { useMarket } from "./marketplace-provider";
 
 export function MarketNav() {
-  const { openCart, hasItems, count, toggleMenu, searchRef } = useMarket();
+  const { openCart, hasItems, count, toggleMenu, searchRef, goToMarketHome } = useMarket();
 
   return (
     <InkNav
       active="Marketplace"
+      onActiveClick={goToMarketHome}
       right={
         <>
           <EventosPill />
