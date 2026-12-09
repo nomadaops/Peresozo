@@ -31,7 +31,7 @@ export const DELIVERIES = [
   },
 ] as const;
 
-type ContactProduct = { id: string; label: string; price: number; oldPrice?: number; img: string; oneSize?: boolean };
+type ContactProduct = { id: string; label: string; price: number; oldPrice?: number; img: string; oneSize?: boolean; soldOut?: boolean };
 
 const BASE_PRODUCTS: ContactProduct[] = [
   { id: "nbd-rainbow-ls", label: "NBD Rainbow Long Sleeve", price: 25000, img: "p-nbd-rainbow-1" },
@@ -44,7 +44,7 @@ const BASE_PRODUCTS: ContactProduct[] = [
   { id: "nbd-green-ss", label: "NBD Green Short Sleeve", price: 22000, img: "p-pack-1" },
   { id: "sleeveless", label: "Sleeveless", price: 24500, img: "p-sleeveless-1" },
   { id: "signature-white", label: "Signature Tee White", price: 22500, img: "p-signature-white-1" },
-  { id: "signature-black", label: "Signature Tee Black", price: 22500, img: "p-signature-black-1" },
+  { id: "signature-black", label: "Signature Tee Black", price: 22500, img: "p-signature-black-1", soldOut: true },
   { id: "nbd-snapback", label: "NBD Snapback", price: 23500, img: "p-nbd-snapback-1", oneSize: true },
 ];
 

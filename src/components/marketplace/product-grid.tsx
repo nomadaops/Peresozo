@@ -4,11 +4,13 @@ import { useState } from "react";
 import { money } from "@/lib/catalog";
 import { sizeLabel, type MarketProduct } from "@/lib/marketplace-data";
 import { useMarket } from "./marketplace-provider";
+import { SoldOutStamp } from "./sold-out";
 
 function ProductCard({ p }: { p: MarketProduct }) {
   const { openDetail, add } = useMarket();
   const [hover, setHover] = useState(false);
   const hasAlt = p.imgs.length > 1;
+  const soldOut = !!p.soldOut;
 
   return (
     <article className="relative">
@@ -25,7 +27,7 @@ function ProductCard({ p }: { p: MarketProduct }) {
             src={p.imgs[0]}
             alt={p.alt}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,.84,.24,1)]"
-            style={{ transform: hover ? "scale(1.035)" : "scale(1)" }}
+            style={{ transform: hover ? "scale(1.035)" : "scale(1)", filter: soldOut ? "grayscale(.85)" : undefined }}
           />
           {hasAlt && (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -34,10 +36,15 @@ function ProductCard({ p }: { p: MarketProduct }) {
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[450ms] ease-in-out"
-              style={{ opacity: hover ? 1 : 0, transform: hover ? "scale(1.035)" : "scale(1)" }}
+              style={{
+                opacity: hover ? 1 : 0,
+                transform: hover ? "scale(1.035)" : "scale(1)",
+                filter: soldOut ? "grayscale(.85)" : undefined,
+              }}
             />
           )}
-          {p.tag && (
+          {soldOut && <SoldOutStamp />}
+          {p.tag && !soldOut && (
             <span className="absolute top-0 left-0 bg-ink px-2.5 py-1.5 text-[9px] font-extrabold tracking-[.2em] text-cream uppercase">
               {p.tag}
             </span>
@@ -46,7 +53,7 @@ function ProductCard({ p }: { p: MarketProduct }) {
             className="absolute inset-x-3 bottom-3 bg-cream py-[11px] text-center text-[10px] font-extrabold tracking-[.2em] text-ink uppercase transition-all duration-300 ease-[cubic-bezier(.16,.84,.24,1)]"
             style={{ opacity: hover ? 1 : 0, transform: hover ? "translateY(0)" : "translateY(8px)" }}
           >
-            Ver producto
+            {soldOut ? "Ver detalles" : "Ver producto"}
           </span>
         </div>
         <div className="mt-3.5 flex items-baseline justify-between gap-3.5 border-b border-ink/15 pb-2.5">
@@ -58,12 +65,21 @@ function ProductCard({ p }: { p: MarketProduct }) {
           </div>
           <div className="flex flex-col items-end gap-0.5 whitespace-nowrap">
             {p.oldPrice && <span className="text-[12px] font-medium text-ink/50 line-through">{money(p.oldPrice)}</span>}
-            <span className="text-[15px] font-bold" style={{ color: p.oldPrice ? "#F06A1D" : "#202916" }}>
+            <span
+              className="text-[15px] font-bold"
+              style={{ color: soldOut ? "#20291699" : p.oldPrice ? "#F06A1D" : "#202916" }}
+            >
               {money(p.price)}
             </span>
           </div>
         </div>
       </button>
+      {soldOut ? (
+        <div className="mt-2.5 flex items-center gap-2">
+          <span className="bg-ink px-2.5 py-1.5 text-[9.5px] font-extrabold tracking-[.2em] text-cream uppercase">Sold out</span>
+          <span className="text-[9.5px] font-medium tracking-[.18em] text-ink/60 uppercase">Sin existencias por ahora</span>
+        </div>
+      ) : (
       <div className="mt-2.5 flex items-center gap-2">
         <span className="text-[9.5px] font-medium tracking-[.18em] text-ink/60 uppercase">Agregar</span>
         <div className="flex flex-wrap gap-1.5">
@@ -80,6 +96,7 @@ function ProductCard({ p }: { p: MarketProduct }) {
           ))}
         </div>
       </div>
+      )}
     </article>
   );
 }

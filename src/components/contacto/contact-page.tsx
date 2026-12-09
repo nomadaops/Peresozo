@@ -50,6 +50,7 @@ export function ContactPage() {
       if (!envio) e.envio = "Escogé cómo querés recibir tu pedido.";
       if (needsLocation && !ubicacion.trim()) e.ubicacion = "Indicanos tu ubicación.";
       if (!edicion) e.edicion = "Elegí un producto.";
+      else if (selected?.soldOut) e.edicion = "Ese producto está agotado.";
       if (!talla && !selected?.oneSize) e.talla = "Elegí una talla.";
     }
     return e;
@@ -395,12 +396,14 @@ export function ContactPage() {
                           <button
                             key={p.id}
                             type="button"
+                            disabled={p.soldOut}
                             onClick={() => {
+                              if (p.soldOut) return;
                               setEdicion(p.id);
                               setTalla(p.oneSize ? "Única" : talla === "Única" ? null : talla);
                             }}
                             aria-pressed={edicion === p.id}
-                            className="flex items-center gap-3 border py-2 pr-3 pl-2 text-left transition-colors duration-200"
+                            className="flex items-center gap-3 border py-2 pr-3 pl-2 text-left transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-55"
                             style={{
                               borderColor: edicion === p.id ? "#202916" : "#20291633",
                               background: edicion === p.id ? "#202916" : "transparent",
@@ -410,15 +413,20 @@ export function ContactPage() {
                             <span
                               aria-hidden="true"
                               className="h-[55px] w-11 flex-none bg-[#EFE3C4] bg-cover bg-center"
-                              style={{ backgroundImage: `url(/img/${p.img}.jpg)` }}
+                              style={{ backgroundImage: `url(/img/${p.img}.jpg)`, filter: p.soldOut ? "grayscale(1)" : undefined }}
                             />
+
                             <span className="grid min-w-0 gap-1">
                               <span className="text-[10.5px] leading-[1.3] font-bold tracking-[.06em] uppercase">{p.label}</span>
                               <span className="flex items-baseline gap-2">
                                 <span className="font-display text-[19px] leading-none" style={{ color: edicion === p.id ? "#D1AF71" : "#F06A1D" }}>
                                   {money(p.price)}
                                 </span>
-                                {p.oldPrice && <span className="text-[11px] font-medium line-through opacity-55">{money(p.oldPrice)}</span>}
+                                {p.soldOut ? (
+                                  <span className="bg-orange px-1.5 py-0.5 text-[8px] font-extrabold tracking-[.18em] text-forest uppercase">Sold out</span>
+                                ) : (
+                                  p.oldPrice && <span className="text-[11px] font-medium line-through opacity-55">{money(p.oldPrice)}</span>
+                                )}
                               </span>
                             </span>
                           </button>

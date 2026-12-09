@@ -134,7 +134,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       cart
         .map((l) => {
           const p = MARKET_CATALOG.find((c) => c.id === l.id);
-          return p ? { ...l, p } : null;
+          // Productos agotados no se pueden comprar aunque hayan quedado en un carrito guardado.
+          return p && !p.soldOut ? { ...l, p } : null;
         })
         .filter((l): l is { key: string; id: string; size: string; qty: number; p: MarketProduct } => l !== null),
     [cart]
