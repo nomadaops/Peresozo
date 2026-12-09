@@ -71,10 +71,13 @@ export function InkNav({
   active,
   right,
   tone = "ink",
+  onActiveClick,
 }: {
   active: string;
   right: ReactNode;
   tone?: "ink" | "forest";
+  /** Si se pasa, al tocar el link de la página actual se llama esto en vez de navegar. */
+  onActiveClick?: () => void;
 }) {
   const pill =
     tone === "ink"
@@ -106,6 +109,14 @@ export function InkNav({
               <Link
                 key={l.label}
                 href={l.href}
+                onClick={
+                  onActiveClick && l.label === active
+                    ? (e) => {
+                        e.preventDefault();
+                        onActiveClick();
+                      }
+                    : undefined
+                }
                 className={
                   l.label === active
                     ? "rounded bg-orange px-[clamp(12px,1.5vw,22px)] py-2.5 text-forest"

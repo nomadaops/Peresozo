@@ -59,6 +59,8 @@ type MarketContextValue = {
   setQty: (fn: (q: number) => number) => void;
   openDetail: (id: string, fromHash?: boolean) => void;
   backToGrid: () => void;
+  /** Vuelve a la página principal del marketplace con todos los artículos (sin filtros). */
+  goToMarketHome: () => void;
 
   cat: string;
   setCat: (c: string) => void;
@@ -343,6 +345,11 @@ export function MarketplaceProvider({ children }: { children: React.ReactNode })
     setQty,
     openDetail,
     backToGrid,
+    goToMarketHome: () => {
+      setCat("Todos");
+      setQuery("");
+      backToGrid();
+    },
 
     cat,
     setCat: (c) => setCat(c),

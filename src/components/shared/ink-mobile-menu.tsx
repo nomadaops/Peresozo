@@ -9,12 +9,15 @@ export function InkMobileMenu({
   active,
   waPlain,
   tone = "ink",
+  onActiveClick,
 }: {
   open: boolean;
   onClose: () => void;
   active: string;
   waPlain?: string;
   tone?: "ink" | "forest";
+  /** Si se pasa, al tocar el link de la página actual se llama esto en vez de navegar. */
+  onActiveClick?: () => void;
 }) {
   if (!open) return null;
 
@@ -37,7 +40,13 @@ export function InkMobileMenu({
           <Link
             key={l.label}
             href={l.href}
-            onClick={onClose}
+            onClick={(e) => {
+              if (onActiveClick && l.label === active) {
+                e.preventDefault();
+                onActiveClick();
+              }
+              onClose();
+            }}
             className="border-b border-cream/8 text-[52px] leading-[1.14]"
             style={{ color: l.label === active ? "#F06A1D" : "#FCF2D9" }}
           >
